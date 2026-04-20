@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Student Dashboard</h2>
+        <p class="text-secondary mb-0">Personal academic health snapshot with AI-based guidance.</p>
+    </div>
+    <span class="badge text-bg-dark fs-6">{{ prediction.risk_level }}</span>
+</div>
+<div class="row g-4 mb-4">
+    <div class="col-md-4"><div class="metric-card"><span>CGPA</span><h3>{{ cgpa }}</h3></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Attendance</span><h3>{{ attendance }}%</h3></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Trend</span><h3>{{ trend }}</h3></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold">SGPA Trend</h5>
+            <canvas id="sgpaChart"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4 mb-4">
+            <h5 class="fw-bold">AI Suggestion</h5>
+            <p class="mb-0">{{ prediction.suggestion }}</p>
+        </div>
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold">Alerts</h5>
+            <ul class="mb-0">
+                {% for alert in alerts %}
+                    <li>{{ alert }}</li>
+                {% empty %}
+                    <li>No active alerts.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+new Chart(document.getElementById('sgpaChart'), {
+    type: 'line',
+    data: {
+        labels: JSON.parse('{{ semester_labels|escapejs }}'),
+        datasets: [{
+            label: 'SGPA',
+            data: JSON.parse('{{ sgpa_points|escapejs }}'),
+            borderColor: '#1f7a8c',
+            backgroundColor: 'rgba(31, 122, 140, 0.15)',
+            fill: true,
+            tension: 0.3
+        }]
+    }
+});
+</script>
+{% endblock %}

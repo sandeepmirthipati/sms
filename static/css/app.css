@@ -1,0 +1,70 @@
+:root {
+    --bg: #f4f7fb;
+    --sidebar: linear-gradient(180deg, #0f4c5c 0%, #16324f 100%);
+    --primary: #1f7a8c;
+    --accent: #ffb703;
+    --panel: #ffffff;
+    --text: #15202b;
+}
+
+body {
+    background: radial-gradient(circle at top right, rgba(191, 219, 247, 0.8), transparent 28%), var(--bg);
+    color: var(--text);
+}
+
+.bg-app {
+    background: transparent;
+}
+
+.sidebar {
+    width: 280px;
+    background: var(--sidebar);
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+}
+
+.sidebar .nav-link {
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.metric-card,
+.hero-card {
+    background: var(--panel);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 1rem 3rem rgba(15, 76, 92, 0.08);
+}
+
+.metric-card span {
+    color: #5a6a7a;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.metric-card h3 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.card {
+    border-radius: 1.25rem;
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+
+    .d-flex.min-vh-100.bg-app {
+        flex-direction: column;
+    }
+}

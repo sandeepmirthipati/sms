@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}AI Insight{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm p-4">
+    <h2 class="fw-bold mb-2">AI Insight for {{ student.user.get_full_name|default:student.user.username }}</h2>
+    <p class="text-secondary">Updated {{ prediction.updated_at }}</p>
+    <div class="row g-4 mt-1">
+        <div class="col-md-4"><div class="metric-card"><span>Score</span><h3>{{ prediction.score }}</h3></div></div>
+        <div class="col-md-4"><div class="metric-card"><span>Risk Level</span><h3>{{ prediction.risk_level }}</h3></div></div>
+        <div class="col-md-4"><div class="metric-card"><span>Trend</span><h3>{{ prediction.trend }}</h3></div></div>
+    </div>
+    <div class="mt-4">
+        <h5 class="fw-bold">Recommendation</h5>
+        <p class="mb-0">{{ prediction.suggestion }}</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Faculty Dashboard</h2>
+        <p class="text-secondary mb-0">Track weak students, act on alerts, and update academic records.</p>
+    </div>
+    <a href="{% url 'faculty:workspace' %}" class="btn btn-primary">Open Workspace</a>
+</div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold">Critical Alerts</h5>
+            <ul class="list-group list-group-flush">
+                {% for row in alerts %}
+                    <li class="list-group-item px-0">
+                        <strong>{{ row.student.roll_number }}</strong> - {{ row.prediction.suggestion|truncatechars:90 }}
+                    </li>
+                {% empty %}
+                    <li class="list-group-item px-0">No high-risk alerts right now.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Student Monitoring</h5>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Student</th><th>CGPA</th><th>Attendance</th><th>Risk</th></tr></thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td>{{ row.student.user.get_full_name|default:row.student.user.username }}</td>
+                                <td>{{ row.cgpa }}</td>
+                                <td>{{ row.attendance }}%</td>
+                                <td><span class="badge text-bg-secondary">{{ row.prediction.risk_level }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

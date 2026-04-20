@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-lg p-5 hero-card">
+            <h1 class="display-6 fw-bold mb-3">AI-Based Engineering Student Monitoring System</h1>
+            <p class="text-secondary mb-4">Track academic performance, attendance, behavior, internships, and certifications through role-based dashboards with actionable AI insights.</p>
+            <a href="{% url 'users:login' %}" class="btn btn-primary btn-lg">Sign In</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
